@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}About Us — Loop & Stitch Co.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Our Story</h1>
+    <p>From a small hobby to a thriving craft studio — this is our journey.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container about-grid">
+    <div class="about-img">
+      <div class="about-img-frame">
+        <img src="{{ url_for('static', filename='images/about.jpg') }}" alt="Our founder" onerror="this.style.display='none'" />
+      </div>
+    </div>
+    <div class="about-text">
+      <span class="section-label">Est. 2018, Bengaluru</span>
+      <h2>Rooted in craft,<br><em>driven by passion.</em></h2>
+      <p>Loop & Stitch Co. was born in 2018 from the dining table of Priya Nair — a software engineer by day and crochet enthusiast by every other waking hour. What started as handmade gifts for friends quickly outgrew its humble beginnings when Instagram photos of her intricate blankets went viral across craft communities.</p>
+      <p>By 2020, Priya had transitioned fully into her craft studio, bringing on two skilled artisans from Jayanagar and setting up our first retail space. Today, Loop & Stitch Co. operates two beautiful studios in Bengaluru, ships across India, and has delivered over 500 handcrafted pieces to homes that cherish quality and artisanship.</p>
+      <p>We believe in slow fashion — creating fewer, better things. Each product is crocheted with ethically sourced merino wool, cotton, and jute, and finished by hand. No machines. No shortcuts. Just stitch after patient stitch.</p>
+      <div class="about-values">
+        <div class="value-pill">🌿 Eco-Friendly Yarn</div>
+        <div class="value-pill">🤝 Fair Artisan Wages</div>
+        <div class="value-pill">📦 Plastic-Free Packaging</div>
+        <div class="value-pill">💛 Made to Order</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Meet the team -->
+<section class="section team-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Meet the Makers</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩‍🎨</div>
+        <h3>Priya Nair</h3>
+        <span>Founder & Head Designer</span>
+        <p>Priya translates her love of colour theory and texture into every new collection.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍🏭</div>
+        <h3>Lakshmi R.</h3>
+        <span>Senior Artisan</span>
+        <p>With 15 years of crochet experience, Lakshmi is the magic behind our complex patterns.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🧑‍🎨</div>
+        <h3>Rajan S.</h3>
+        <span>Packaging & Dispatch</span>
+        <p>Rajan ensures every piece leaves the studio beautifully wrapped and on time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Locations -->
+<section class="section locations-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Our Locations</h2>
+      <p>Two studios, one passion. Visit us in Bengaluru.</p>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card">
+        <div class="location-icon">📍</div>
+        <h3>Jayanagar Studio</h3>
+        <p>12, Artisan Lane, 4th Block<br>Jayanagar, Bengaluru — 560041</p>
+        <small>Mon–Sat: 10 AM – 7 PM</small>
+        <p class="location-note">Our flagship studio. Watch artisans at work, pick yarn, place custom orders.</p>
+      </div>
+      <div class="location-card">
+        <div class="location-icon">📍</div>
+        <h3>Koramangala Market Stall</h3>
+        <p>Shop No. 8, Crafts Market<br>Koramangala, Bengaluru — 560034</p>
+        <small>Tue–Sun: 11 AM – 8 PM</small>
+        <p class="location-note">Pop-in stall stocking ready-to-take-home pieces. Great for quick gifting!</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

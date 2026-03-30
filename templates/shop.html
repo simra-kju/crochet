@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Shop — Loop & Stitch Co.{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <h1>Our Collection</h1>
+    <p>Every piece is made to order — slow fashion, made to last.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <!-- Filter tabs -->
+    <div class="filter-tabs" id="filterTabs">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="Blankets">Blankets</button>
+      <button class="filter-btn" data-cat="Bags">Bags</button>
+      <button class="filter-btn" data-cat="Amigurumi">Amigurumi</button>
+      <button class="filter-btn" data-cat="Accessories">Accessories</button>
+      <button class="filter-btn" data-cat="Home Décor">Home Décor</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+      {% for product in products %}
+      <div class="product-card" data-cat="{{ product.category }}">
+        <div class="product-img-wrap">
+          <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" onerror="this.style.display='none'" />
+          <div class="product-img-placeholder">{{ loop.index }}</div>
+          <span class="product-badge">{{ product.category }}</span>
+        </div>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-footer">
+            <span class="price">₹{{ product.price }}</span>
+            <a href="{{ url_for('contact') }}?product={{ product.name }}" class="btn-small">Order</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <div class="shop-note">
+      <p>🧶 All items are handmade to order. Delivery takes 5–10 working days. Custom colours and sizes available on request.</p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+{% block extra_js %}
+<script>
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const cat = this.dataset.cat;
+      document.querySelectorAll('.product-card').forEach(card => {
+        card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    });
+  });
+</script>
+{% endblock %}

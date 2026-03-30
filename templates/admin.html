@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Loop & Stitch Co.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="admin-body">
+
+  <!-- ADMIN NAV -->
+  <header class="admin-header">
+    <div class="admin-nav-inner">
+      <span class="logo-text">🧶 Loop & Stitch — Admin</span>
+      <div class="admin-nav-right">
+        <a href="{{ url_for('index') }}" class="admin-link">View Site</a>
+        <a href="{{ url_for('admin_logout') }}" class="btn-danger-sm">Logout</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="admin-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar">
+      <nav>
+        <a href="{{ url_for('admin_dashboard') }}" class="sidebar-link active">📋 Orders</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      <h1 class="admin-title">Order Dashboard</h1>
+
+      <!-- COUNTER CARDS -->
+      <div class="counter-grid">
+        <div class="counter-card counter-pending">
+          <div class="counter-icon">⏳</div>
+          <div class="counter-info">
+            <span class="counter-num" id="pendingCount">{{ pending }}</span>
+            <small>Pending Orders</small>
+          </div>
+        </div>
+        <div class="counter-card counter-completed">
+          <div class="counter-icon">✅</div>
+          <div class="counter-info">
+            <span class="counter-num" id="completedCount">{{ completed }}</span>
+            <small>Completed Orders</small>
+          </div>
+        </div>
+        <div class="counter-card counter-total">
+          <div class="counter-icon">📦</div>
+          <div class="counter-info">
+            <span class="counter-num">{{ orders | length }}</span>
+            <small>Total Orders</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLASH MESSAGES -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- ORDERS TABLE -->
+      <div class="admin-table-wrap">
+        <div class="table-header-row">
+          <h2>All Orders</h2>
+          <div class="table-filters">
+            <button class="filter-btn-sm active" onclick="filterOrders('all', this)">All</button>
+            <button class="filter-btn-sm" onclick="filterOrders('pending', this)">Pending</button>
+            <button class="filter-btn-sm" onclick="filterOrders('completed', this)">Completed</button>
+          </div>
+        </div>
+
+        {% if orders %}
+        <div class="table-scroll">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Product</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody">
+              {% for order in orders | reverse %}
+              <tr class="order-row" data-status="{{ order.status }}">
+                <td>{{ order.id }}</td>
+                <td><strong>{{ order.name }}</strong></td>
+                <td>{{ order.email }}</td>
+                <td>{{ order.phone }}</td>
+                <td>{{ order.product }}</td>
+                <td class="msg-cell">{{ order.message or '—' }}</td>
+                <td>{{ order.created_at }}</td>
+                <td>
+                  <span class="status-badge status-{{ order.status }}">
+                    {{ order.status | capitalize }}
+                  </span>
+                </td>
+                <td class="actions-cell">
+                  {% if order.status == 'pending' %}
+                  <form action="{{ url_for('complete_order', order_id=order.id) }}" method="POST" style="display:inline">
+                    <button type="submit" class="btn-complete" title="Mark Complete">✓</button>
+                  </form>
+                  {% endif %}
+                  <form action="{{ url_for('delete_order', order_id=order.id) }}" method="POST" style="display:inline"
+                        onsubmit="return confirm('Delete order #{{ order.id }}?')">
+                    <button type="submit" class="btn-delete" title="Delete">🗑</button>
+                  </form>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        {% else %}
+          <div class="empty-state">
+            <span>📭</span>
+            <p>No orders yet. Orders placed via the website will appear here.</p>
+          </div>
+        {% endif %}
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function filterOrders(status, btn) {
+      document.querySelectorAll('.filter-btn-sm').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.order-row').forEach(row => {
+        row.style.display = (status === 'all' || row.dataset.status === status) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>

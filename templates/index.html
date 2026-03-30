@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}Loop & Stitch Co. — Handcrafted Crochet{% endblock %}
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="hero-label">Handcrafted in Bengaluru</span>
+      <h1>Woven with care,<br><em>made to last.</em></h1>
+      <p>Every piece from Loop & Stitch Co. is crafted stitch by stitch — from cosy blankets to playful amigurumi — using ethically sourced yarns.</p>
+      <div class="hero-cta">
+        <a href="{{ url_for('shop') }}" class="btn-primary">Explore Collection</a>
+        <a href="{{ url_for('about') }}" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-img-frame">
+        <img src="{{ url_for('static', filename='images/hero.jpg') }}" alt="Crochet products" onerror="this.style.display='none'" />
+      </div>
+      <div class="hero-badge">
+        <span>100%</span>
+        <small>Handmade</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<section class="stats-strip">
+  <div class="container stats-inner">
+    <div class="stat"><span>500+</span><small>Orders Delivered</small></div>
+    <div class="stat"><span>4.9★</span><small>Customer Rating</small></div>
+    <div class="stat"><span>6+</span><small>Years of Craft</small></div>
+    <div class="stat"><span>2</span><small>Bengaluru Locations</small></div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <p>A curated selection from our current collection.</p>
+    </div>
+    <div class="products-grid">
+      {% for product in products %}
+      <div class="product-card">
+        <div class="product-img-wrap">
+          <img src="{{ url_for('static', filename='images/' + product.image) }}" alt="{{ product.name }}" onerror="this.style.display='none'" />
+          <div class="product-img-placeholder">{{ loop.index }}</div>
+          <span class="product-badge">{{ product.category }}</span>
+        </div>
+        <div class="product-info">
+          <h3>{{ product.name }}</h3>
+          <p>{{ product.description }}</p>
+          <div class="product-footer">
+            <span class="price">₹{{ product.price }}</span>
+            <a href="{{ url_for('contact') }}?product={{ product.name }}" class="btn-small">Order</a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="center-cta">
+      <a href="{{ url_for('shop') }}" class="btn-primary">View All Products</a>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Why Choose Us?</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span>🌿</span><h4>Ethically Sourced</h4><p>We use natural, eco-friendly yarns from responsible suppliers.</p></div>
+      <div class="why-card"><span>✂️</span><h4>Custom Orders</h4><p>Pick your colour, size, and personalise every piece.</p></div>
+      <div class="why-card"><span>📦</span><h4>Safe Packaging</h4><p>Every order is packed sustainably and delivered with care.</p></div>
+      <div class="why-card"><span>💛</span><h4>Made with Love</h4><p>Every stitch is placed with intention and craftsmanship.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS PREVIEW -->
+<section class="section locations-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Visit Our Stores</h2>
+      <p>Come feel the yarn yourself at one of our two Bengaluru locations.</p>
+    </div>
+    <div class="locations-grid">
+      <div class="location-card">
+        <div class="location-icon">📍</div>
+        <h3>Jayanagar Studio</h3>
+        <p>12, Artisan Lane, 4th Block<br>Jayanagar, Bengaluru — 560041</p>
+        <small>Mon–Sat: 10 AM – 7 PM</small>
+      </div>
+      <div class="location-card">
+        <div class="location-icon">📍</div>
+        <h3>Koramangala Market</h3>
+        <p>Shop No. 8, Crafts Market<br>Koramangala, Bengaluru — 560034</p>
+        <small>Tue–Sun: 11 AM – 8 PM</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
